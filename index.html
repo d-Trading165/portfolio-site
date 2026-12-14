@@ -50,10 +50,10 @@ section .sub{margin:-16px 0 26px}
 .po,.pdf-url{display:none!important}
 
 :root{
-  --maroon:#B83556; --maroon-deep:#8E2641; --pink:#DC97A5; --pink-soft:#F3CFD6;
-  --blue:#55768C; --blue-deep:#3F5A6C; --lumber:#FADED2; --choc:#845747; --choc-deep:#4A2F27;
-  --cream:#FFF8F3; --panel:#FFFDFB; --line:#E9D3C8;
-  --text:#4A2F27; --dim:#6E4A3E; --faint:#9A7A6E;
+  --maroon:#6E1A33; --maroon-deep:#551026; --pink:#B79B6A; --pink-soft:#DCCDAA;
+  --blue:#6E5838; --blue-deep:#6E5838; --lumber:#E8DFC8; --choc:#6B5845; --choc-deep:#551026;
+  --cream:#F4EFE3; --panel:#FBF8F0; --line:#D8CBAE;
+  --text:#33242A; --dim:#5C4A40; --faint:#6F5E4D;
   --serif:"Georgia","Iowan Old Style","Palatino Linotype","Book Antiqua",serif;
   --sans:"Segoe UI",Inter,-apple-system,Roboto,Helvetica,Arial,sans-serif;
   --mono:"Cascadia Code","SFMono-Regular",Consolas,Menlo,monospace;
@@ -64,7 +64,7 @@ a{color:var(--maroon)}
 a:hover{text-decoration:underline}
 ::selection{background:var(--pink);color:var(--choc-deep)}
 /* nav */
-nav{position:sticky;top:0;z-index:10;background:rgba(255,248,243,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:10;background:rgba(244,239,227,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{padding:16px 24px;font-size:.84rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
 nav a{color:var(--choc);position:relative;padding:4px 0}
 nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--maroon);transform:scaleX(0);transform-origin:left;transition:transform .2s}
@@ -74,7 +74,7 @@ nav .brand{font-family:var(--serif);text-transform:none;letter-spacing:0;font-si
 nav .brand::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--maroon);margin-right:10px;vertical-align:middle}
 /* hero */
 header{position:relative;overflow:hidden;background:var(--choc-deep);color:var(--lumber);padding:96px 0 0;
-  background-image:radial-gradient(ellipse 55% 60% at 85% 10%,rgba(184,53,86,.45),transparent 70%),radial-gradient(ellipse 40% 50% at 0% 100%,rgba(85,118,140,.35),transparent 70%)}
+  background-image:radial-gradient(ellipse 55% 60% at 85% 10%,rgba(183,155,106,.30),transparent 70%),radial-gradient(ellipse 40% 50% at 0% 100%,rgba(30,4,12,.45),transparent 70%)}
 header .wrap{position:relative}
 header .mark{position:absolute;right:-20px;top:-70px;font-family:var(--serif);font-size:clamp(14rem,34vw,26rem);line-height:1;color:var(--pink);opacity:.14;letter-spacing:-.08em;pointer-events:none;user-select:none}
 header .kicker{font-size:.76rem;letter-spacing:.28em;text-transform:uppercase;color:var(--pink);margin-bottom:22px;font-weight:700}
@@ -82,7 +82,7 @@ header h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,8vw,5.4r
 header h1::after{content:"";display:block;width:96px;height:3px;background:var(--pink);margin:28px 0 28px}
 header .tagline{font-size:1.12rem;color:var(--lumber);max-width:640px;line-height:1.7;margin-bottom:28px}
 header .meta{font-size:.86rem;gap:10px}
-header .meta span{background:rgba(250,222,210,.1);border:1px solid rgba(250,222,210,.25);border-radius:999px;padding:6px 14px;color:var(--lumber)}
+header .meta span{background:rgba(232,223,200,.1);border:1px solid rgba(232,223,200,.25);border-radius:999px;padding:6px 14px;color:var(--lumber)}
 header .meta a{color:#fff}
 header .dl .btn{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:12px 24px;border-radius:999px;background:var(--pink);color:var(--choc-deep);border:0}
 header .dl .btn:hover{background:#fff;text-decoration:none}
@@ -100,7 +100,7 @@ header .principle q{font-style:italic;color:var(--maroon-deep)}
 .marquee{background:var(--maroon);color:var(--lumber);overflow:hidden;white-space:nowrap;padding:12px 0;border-top:3px solid var(--pink);border-bottom:3px solid var(--pink)}
 .marquee .track{display:inline-flex;gap:0;animation:slide 48s linear infinite;will-change:transform}
 .marquee span{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;padding:0 22px;display:inline-block}
-.marquee span::after{content:"º6";color:var(--pink);margin-left:44px}
+.marquee span::after{content:"\2726";color:var(--pink);margin-left:44px}
 @keyframes slide{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.marquee .track{animation:none}}
 /* sections */
@@ -131,7 +131,7 @@ section:nth-of-type(even) .job::after{box-shadow:0 0 0 4px var(--lumber)}
 .grid{gap:22px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;position:relative;transition:transform .2s,box-shadow .2s,border-color .2s}
 .card::before{content:"";position:absolute;left:26px;right:26px;top:0;height:3px;background:var(--pink);border-radius:0 0 3px 3px;transition:background .2s}
-.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(132,87,71,.16);border-color:var(--pink)}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(85,16,38,.14);border-color:var(--pink)}
 .card:hover::before{background:var(--maroon)}
 .card h3{font-family:var(--mono);font-size:.96rem;font-weight:600}
 .card h3 a{color:var(--maroon-deep)}
@@ -164,13 +164,13 @@ section:nth-of-type(even) .chip{background:var(--cream)}
 .edu .card p{color:var(--dim)}
 /* footer */
 footer{background:var(--choc-deep);color:var(--lumber);padding:96px 0 72px;position:relative;overflow:hidden;
-  background-image:radial-gradient(ellipse 50% 70% at 10% 100%,rgba(184,53,86,.4),transparent 70%)}
+  background-image:radial-gradient(ellipse 50% 70% at 10% 100%,rgba(183,155,106,.25),transparent 70%)}
 footer .cta{font-family:var(--serif);font-weight:400;font-size:2.4rem;color:#fff;margin-bottom:14px;letter-spacing:-.01em}
 footer .sub{color:var(--lumber);opacity:.85;margin-bottom:32px}
 .btn{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:14px 28px;border-radius:999px;border:1px solid var(--pink);color:var(--pink)}
-.btn.primary{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.btn.primary{background:var(--pink);border-color:var(--pink);color:var(--choc-deep)}.btn.primary:hover{background:var(--lumber);border-color:var(--lumber)}
 .btn:hover{text-decoration:none;background:var(--pink);border-color:var(--pink);color:var(--choc-deep)}
-footer .fine{margin-top:48px;color:var(--pink);opacity:.8;font-size:.76rem}
+footer .fine{margin-top:48px;color:var(--pink);font-size:.76rem}
 @media(max-width:600px){
   header{padding-top:72px}
   header .mark{display:none}
@@ -383,7 +383,7 @@ footer .sub{font-size: 9pt !important; font-style: italic !important; color: #22
 <header><div class="wrap">
   <div class="kicker">Analyst &amp; developer · finance, data &amp; economics</div>
   <h1>Daniel S. E. Hill</h1>
-  <p class="tagline">Analyst and developer across finance, data and operations. A-levels in Maths, Economics and Business; production systems for an FCA-regulated wealth manager; operations and supply-chain roles in transport; and trading infrastructure, storage engines and research hardware designs in Python, Rust and TypeScript. I publish the tests that prove they work.</p>
+  <p class="tagline">Analyst and developer across finance, data and operations. A-levels in Maths, Economics and Business; production systems for an FCA-regulated wealth manager; supply-chain analysis for an international transport company; and trading infrastructure, storage engines and research hardware designs in Python, Rust and TypeScript. I publish the tests that prove they work.</p>
   <div class="meta">
     <span><a href="mailto:daniel.s.e.hill9@gmail.com">daniel.s.e.hill9@gmail.com</a></span>
     <span><a href="https://github.com/d-Trading165" rel="me">github.com/d-Trading165</a></span>
@@ -394,7 +394,7 @@ footer .sub{font-size: 9pt !important; font-style: italic !important; color: #22
   <span class="mark" aria-hidden="true">DH</span>
   <div class="stats">
     <div class="stat"><b>45%</b><i>cost saving from a trade-routing plan I proposed</i></div>
-    <div class="stat"><b>13</b><i>vehicle fleet managed, with its drivers</i></div>
+    <div class="stat"><b>+30%</b><i>storage capacity from a racking upgrade I proposed</i></div>
     <div class="stat"><b>0</b><i>data lost migrating a live revenue SaaS, as sole developer</i></div>
     <div class="stat"><b>5</b><i>advisory platforms unified into one operations hub</i></div>
     <div class="stat"><b>100</b><i>Lighthouse accessibility score on a regulated-firm site</i></div>
@@ -430,17 +430,6 @@ footer .sub{font-size: 9pt !important; font-style: italic !important; color: #22
     </ul>
   </article>
   <article class="job">
-    <div class="head"><h3>Advantage Removals Ltd <span class="sep">·</span> <span class="rolename">Transport Manager</span></h3><span class="when">Feb 2025 – Jan 2026</span></div>
-    <p class="role">Ran transport for a removals and courier company operating 13 vehicles: compliance, the fleet, its drivers and daily jobs.</p>
-    <ul>
-      <li><b>Legal and safety compliance</b>: kept vehicle tax, MOT and insurance records current across the fleet and monitored driver hours against working-time rules. Investigated infringements, then organised driver workshops and tightened how data was recorded and reviewed, after which infringements fell.</li>
-      <li><b>Fleet and driver management</b>: a 13-vehicle fleet of 10 vans and 3 light trucks, all under 3.5 tonnes. Oversaw daily walk-around checks and defect reporting, scheduled preventative maintenance with workshops, and managed the drivers' rota, performance reviews and disciplinary matters.</li>
-      <li><b>Operational execution</b>: planned daily routes and schedules to deliver on time and in full, tracked cost, safety and vehicle-utilisation KPIs, and managed suppliers such as workshops and tyre providers.</li>
-      <li><b>Designed and built an automated operations platform in Python</b>: driver roles, crews, transport and accounting were all run by manual admin, so built a system that automated them. It also works as a middle layer for existing removals and courier firms to operate, find jobs and collect reviews, recording customer and partner data throughout, and is used by 4 partner firms.</li>
-      <li><b>Customer service and general administration</b>: set up 24-hour live chat and AI phone lines, which sharply cut the number of requests reaching human operators, and an audit trail that supports complaint handling.</li>
-    </ul>
-  </article>
-  <article class="job">
     <div class="head"><h3>Soul Apartments <span class="sep">·</span> <span class="rolename">Real Estate Management (Intern)</span></h3><span class="when">Jun – Sep 2025 · Skopje, North Macedonia</span></div>
     <p class="role">Day-to-day operations for short-let (Airbnb-style) serviced apartments.</p>
     <ul>
@@ -458,7 +447,7 @@ footer .sub{font-size: 9pt !important; font-style: italic !important; color: #22
       <li><b>University taster lectures</b> in economics and finance, with mentoring from current finance undergraduates.</li>
     </ul>
   </article>
-  <p class="minor">The VABE and Advantage roles were held alongside A-levels, with hours agreed with my manager; the Advantage role continued remotely over summer 2025, with a colleague covering in-person duties.</p>
+  <p class="minor">The VABE role began alongside A-levels, with hours agreed with my manager.</p>
   <p class="minor refs">References available on request.</p>
 </div></section>
 <section id="open-source"><div class="wrap"><h2><span class="idx">02</span>Open-source portfolio</h2>
