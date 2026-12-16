@@ -466,7 +466,7 @@ footer .sub{font-size: 9pt !important; font-style: italic !important; color: #22
     <div class="card">
       <div class="top"><h3><a href="https://github.com/d-Trading165/tiered-storage-engine">tiered-storage-engine</a></h3><span class="badge">91 tests · CI</span></div>
 <div class="pdf-url"><a href="https://github.com/d-Trading165/tiered-storage-engine">github.com/d-Trading165/tiered-storage-engine</a></div>
-      <p>Hot/warm/cold object store with per-payload codec selection and a FastAPI control plane. Benchmarked with the causes written up, including a 288&times; store/retrieve asymmetry traced to triple compression in auto mode. The Rust core ships as source, documented as never compiled; no claim is made for it.</p>
+      <p>Hot/warm/cold object store with per-payload codec selection and a FastAPI control plane. Benchmarked with the causes written up, including a 288&times; store/retrieve asymmetry traced to triple compression in auto mode. The Rust core (~6.2k LOC) runs inside the Python engine as a PyO3 extension, checked byte for byte against the Python backend. Measured against Python with zlib: writes of 64 KiB and up are 1.7&ndash;11&times; faster (largely zstd rather than the language); reads are slower in 6 of 8 cases.</p>
       <div class="foot">Python + Rust · benchmarks committed</div>
     </div>
     <div class="card">
