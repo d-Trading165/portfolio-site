@@ -38,7 +38,7 @@ a{text-decoration:none}
 .stat b{display:block;white-space:nowrap}
 .stat i{font-style:normal;display:block}
 .meta{display:flex;flex-wrap:wrap;gap:10px 22px}
-nav .wrap{display:flex;gap:22px;align-items:center;overflow-x:auto}
+nav .wrap{display:flex;gap:18px;align-items:center;overflow-x:auto}
 nav a{white-space:nowrap}
 nav .brand{margin-right:auto;font-weight:700;white-space:nowrap}
 footer{text-align:center}
@@ -145,6 +145,19 @@ section:nth-of-type(even) .job::after{box-shadow:0 0 0 4px var(--lumber)}
 .card .foot{font-size:.74rem;color:var(--faint);font-family:var(--mono);border-top:1px dashed var(--line);padding-top:10px}
 .num{color:var(--maroon-deep);font-weight:600}
 section .sub{color:var(--faint);font-size:.95rem;font-style:italic;font-family:var(--serif);margin-top:-30px}
+/* website cards: a preview thumbnail in a browser frame; the stretched title link makes the whole card clickable */
+.grid.sites{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.grid.sites{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid.sites{grid-template-columns:1fr}}
+.site{padding:0 0 22px;overflow:hidden}
+.site::before{display:none}
+.site>:not(.shot){margin-left:22px;margin-right:22px}
+.site .shot{overflow:hidden;border-bottom:1px solid var(--line);background:var(--lumber);margin-bottom:6px}
+.site .shot::before{content:"";display:block;height:22px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 16px 50%,var(--maroon) 3.5px,transparent 4px),radial-gradient(circle at 29px 50%,var(--pink) 3.5px,transparent 4px),radial-gradient(circle at 42px 50%,var(--pink-soft) 3.5px,transparent 4px)}
+.site .shot img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:top;transition:transform .35s}
+.site:hover .shot img{transform:scale(1.03)}
+.site h3{font-family:var(--serif);font-size:1.2rem;font-weight:400}
+@media(prefers-reduced-motion:reduce){.site .shot img{transition:none}.site:hover .shot img{transform:none}}
 /* research */
 .rsr{margin-bottom:28px;padding:30px 34px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
 .rsr .tag{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--blue-deep);font-weight:700}
@@ -193,7 +206,7 @@ footer .fine{margin-top:48px;color:var(--pink);font-size:.76rem}
 .rm-box:checked+.rm-switch .rm-track{background:var(--maroon)}
 .rm-box:checked+.rm-switch .rm-track::after{left:18px}
 .rm-box:focus-visible+.rm-switch{outline:2px solid var(--blue);outline-offset:2px}
-nav .wrap{padding-right:190px}
+nav .wrap{padding-right:214px}
 
 /* RM-START */
 body:has(#rm:checked) *:where(:not(.rm-box,body:has(#rm:checked) .rm-switch,body:has(#rm:checked) .rm-switch *)),body:has(#rm:checked) *:where(:not(.rm-switch,body:has(#rm:checked) .rm-switch *))::before,body:has(#rm:checked) *:where(:not(.rm-switch,body:has(#rm:checked) .rm-switch *))::after{color: #000 !important; background: none !important; background-image: none !important; box-shadow: none !important; text-shadow: none !important; transform: none !important; letter-spacing: 0 !important; text-transform: none !important; opacity: 1 !important; border: 0 !important; border-radius: 0 !important; outline: 0 !important; font-style: normal !important; position: static !important; float: none !important; animation: none !important; transition: none !important;}
@@ -251,6 +264,8 @@ body:has(#rm:checked) .card p{font-size: 9.5pt !important; margin: 0.5pt 0 0 !im
 body:has(#rm:checked) .card .foot{display: block !important; font-family: Consolas, "Courier New", monospace !important; font-size: 7.8pt !important; margin: 1pt 0 0 !important; padding: 0 !important; color: #333 !important; line-height: 1.3 !important;}
 body:has(#rm:checked) .card .pdf-url{display: block !important; font-family: Consolas, "Courier New", monospace !important; font-size: 7.8pt !important; color: #333 !important; line-height: 1.3 !important;}
 body:has(#rm:checked) .card .pdf-url a{color: #333 !important;}
+body:has(#rm:checked) .card .shot{display: none !important;}
+body:has(#rm:checked) .card.site h3{font-family: Georgia, serif !important; font-size: 10pt !important;}
 body:has(#rm:checked) #open-source .minor{margin-top: 3pt !important;}
 body:has(#rm:checked) .rsr{margin: 0 0 6pt !important; padding: 0 !important;}
 body:has(#rm:checked) .rsr h3{font-size: 10.5pt !important; font-weight: 700 !important; margin: 0 0 1pt !important; line-height: 1.25 !important;}
@@ -344,6 +359,8 @@ section .sub{font-size: 9pt !important; font-style: italic !important; margin: -
 .card .foot{display: block !important; font-family: Consolas, "Courier New", monospace !important; font-size: 7.8pt !important; margin: 1pt 0 0 !important; padding: 0 !important; color: #333 !important; line-height: 1.3 !important;}
 .card .pdf-url{display: block !important; font-family: Consolas, "Courier New", monospace !important; font-size: 7.8pt !important; color: #333 !important; line-height: 1.3 !important;}
 .card .pdf-url a{color: #333 !important;}
+.card .shot{display: none !important;}
+.card.site h3{font-family: Georgia, serif !important; font-size: 10pt !important;}
 #open-source .minor{margin-top: 3pt !important;}
 .rsr{margin: 0 0 6pt !important; padding: 0 !important;}
 .rsr h3{font-size: 10.5pt !important; font-weight: 700 !important; margin: 0 0 1pt !important; line-height: 1.25 !important;}
@@ -375,6 +392,7 @@ footer .sub{font-size: 9pt !important; font-style: italic !important; color: #22
   <span class="brand">Daniel S. E. Hill</span>
   <a href="#experience">Experience</a>
   <a href="#open-source">Open-source</a>
+  <a href="#web">Web</a>
   <a href="#research">Research</a>
   <a href="#skills">Skills</a>
   <a href="#contact">Contact</a>
@@ -520,7 +538,27 @@ footer .sub{font-size: 9pt !important; font-style: italic !important; color: #22
   </div>
   <p class="minor">The public record doubles as process evidence: uif-physics' retarded potential was implemented to a pre-existing failing test specification; regime-lab publishes the negative result it was built to find; both CI failures to date (a NumPy 2.0 incompatibility, a pytest collection fault) were diagnosed and fixed the same day; and repairs made during extraction, including an inherited severity-comparison bug, are documented in commit messages rather than hidden.</p>
 </div></section>
-<section id="research"><div class="wrap"><h2><span class="idx">03</span>Independent research &amp; systems</h2>
+<section id="web"><div class="wrap"><h2><span class="idx">03</span>Web design &amp; development</h2>
+  <p class="sub">Websites I have designed, built or run in production. Each preview opens the site.</p>
+  <div class="grid sites">
+    <!-- To add a website: copy one .card.site block, save a 640x320 screenshot of the page top to previews/NAME.jpg, and set both links, the name, badge, description and stack line. Three cards fill a row. -->
+    <div class="card site">
+      <div class="shot"><img src="previews/restorededen.jpg" width="640" height="320" alt="Screenshot of the Restored Eden Physiotherapy home page" loading="lazy"></div>
+      <div class="top"><h3><a href="https://restorededenphysiotherapy.com/">Restored Eden Physiotherapy</a></h3><span class="badge">61 pages</span></div>
+<div class="pdf-url"><a href="https://restorededenphysiotherapy.com/">restorededenphysiotherapy.com</a></div>
+      <p>Live website for a Southampton physiotherapy clinic: services, conditions, prices, locations, client stories and a blog, with booking one click away on every page. Static HTML and CSS with no framework, structured data for local search, and analytics that load only with consent.</p>
+      <div class="foot">HTML · CSS · JSON-LD · Cloudflare</div>
+    </div>
+    <div class="card site">
+      <div class="shot"><img src="previews/evacheck.jpg" width="640" height="320" alt="Screenshot of the EvaCheck home page" loading="lazy"></div>
+      <div class="top"><h3><a href="https://app.evacheck.co.uk/">EvaCheck</a></h3><span class="badge">Live SaaS</span></div>
+<div class="pdf-url"><a href="https://app.evacheck.co.uk/">app.evacheck.co.uk</a></div>
+      <p>Live multi-tenant compliance platform for UK financial-advice firms: client checklists, an append-only audit trail and an AI document assistant. As sole developer at Regis Bentley I moved it off a low-code host and have hardened and extended it since; the detail is under Experience.</p>
+      <div class="foot">React · TypeScript · Supabase Postgres · Stripe</div>
+    </div>
+  </div>
+</div></section>
+<section id="research"><div class="wrap"><h2><span class="idx">04</span>Independent research &amp; systems</h2>
   <p class="sub">Private code; methods and results discussed freely in interview.</p>
   <div class="rsr">
     <span class="tag">data integrity</span>
@@ -550,7 +588,7 @@ footer .sub{font-size: 9pt !important; font-style: italic !important; color: #22
     <p>An influence-mapping system built from US public records: a graph of <span class="num">1,149 entities, 1,066 documented connections and 1,072 money flows</span> linking members of Congress, lobbying firms and nonprofits, with an evidence URL and confidence rating on every connection. A weekly pipeline over more than a dozen official bulk sources has parsed <span class="num">26,047 House stock-trade disclosures</span> from 1,400+ periodic transaction reports (paper filings read by OCR) and 376 full nonprofit tax returns, on ~25k LOC of Python with 96 tests. Includes <span class="num">four answered Office of Government Ethics FOIA requests</span>, a 28-table research database, and primary-source contradiction analysis between filed disclosures and agency responses. Separately: on-chain analysis that scored 2,000 prediction markets on eight heuristics and traced a <span class="num">14-wallet coordinated betting cluster</span> through Gnosis Safe multisigs to a single funding origin across a 631-node wallet graph.</p>
   </div>
 </div></section>
-<section id="skills"><div class="wrap"><h2><span class="idx">04</span>Technical skills</h2>
+<section id="skills"><div class="wrap"><h2><span class="idx">05</span>Technical skills</h2>
   <dl class="skills">
     <dt>languages</dt><dd><span class="chip">Python</span><span class="chip">Rust</span><span class="chip">TypeScript/JavaScript</span><span class="chip">SQL</span></dd>
     <dt>quantitative</dt><dd><span class="chip">Econometrics</span><span class="chip">market microstructure</span><span class="chip">volatility &amp; momentum modelling</span><span class="chip">VaR/CVaR</span><span class="chip">Sharpe/Sortino/Calmar</span><span class="chip">walk-forward and Monte Carlo validation</span><span class="chip">bootstrap confidence intervals</span><span class="chip">HMM regime modelling</span></dd>
@@ -559,7 +597,7 @@ footer .sub{font-size: 9pt !important; font-style: italic !important; color: #22
     <dt>frontend</dt><dd><span class="chip">React</span><span class="chip">Astro</span><span class="chip">PWAs/service workers</span><span class="chip">Playwright and axe-core testing</span></dd>
   </dl>
 </div></section>
-<section id="education"><div class="wrap"><h2><span class="idx">05</span>Education</h2>
+<section id="education"><div class="wrap"><h2><span class="idx">06</span>Education</h2>
   <div class="edu">
     <div class="card"><h3>Richard Taunton Sixth Form College</h3><p>A-Levels: Mathematics, Economics, Business Studies, 2026</p></div>
     <div class="card"><h3>King Edward VI School</h3><p>12 GCSEs, average grade 7.5, 2024</p></div>
