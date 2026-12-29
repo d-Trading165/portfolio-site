@@ -147,6 +147,8 @@ section:nth-of-type(even) .job::after{box-shadow:0 0 0 4px var(--lumber)}
 section .sub{color:var(--faint);font-size:.95rem;font-style:italic;font-family:var(--serif);margin-top:-30px}
 /* website cards: a preview thumbnail in a browser frame; the stretched title link makes the whole card clickable */
 .grid.sites{grid-template-columns:repeat(3,1fr)}
+/* exactly four cards sit two by two rather than three and one */
+.grid.sites:has(>.site:nth-child(4):last-child){grid-template-columns:1fr 1fr}
 @media(max-width:900px){.grid.sites{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.grid.sites{grid-template-columns:1fr}}
 .site{padding:0 0 22px;overflow:hidden}
@@ -381,7 +383,7 @@ footer .sub{font-size: 9pt !important; font-style: italic !important; color: #22
 (PDF and browser printing) ======================= */ @page{size: A4; margin: 13mm 14mm 15mm;}
 .rm-box, .rm-switch, footer{display: none !important;}
 .po{display: inline !important;}
-html{zoom: .98;}
+html{zoom: .97;}
 /* PRINT-END */
 }
 </style>
@@ -542,7 +544,7 @@ html{zoom: .98;}
 <section id="web"><div class="wrap"><h2><span class="idx">03</span>Web design &amp; development</h2>
   <p class="sub">Websites I have designed, built or run in production. Each preview opens the site.</p>
   <div class="grid sites">
-    <!-- To add a website: copy one .card.site block, save a 640x320 screenshot of the page top to previews/NAME.jpg, and set both links, the name, badge, description and stack line. Three cards fill a row. -->
+    <!-- To add a website: copy one .card.site block, save a 640x320 screenshot of the page top to previews/NAME.jpg, and set both links, the name, badge, description and stack line. Three cards fill a row; exactly four sit two by two. -->
     <div class="card site">
       <div class="shot"><img src="previews/restorededen.jpg" width="640" height="320" alt="Screenshot of the Restored Eden Physiotherapy home page" loading="lazy"></div>
       <div class="top"><h3><a href="https://restorededenphysiotherapy.com/">Restored Eden Physiotherapy</a></h3><span class="badge">61 pages</span></div>
@@ -563,6 +565,13 @@ html{zoom: .98;}
 <div class="pdf-url"><a href="https://removal-auto.daniel-s-e-hill9.workers.dev/">removal-auto.daniel-s-e-hill9.workers.dev</a></div>
       <p>Demo booking site for a removals business, with sample figures. A scroll-driven 3D scene follows the van from the old home to the new one, then a quote form prices the move live in the browser as it is filled in, from postcodes, an item list, floors, parking and packing options.</p>
       <div class="foot">Three.js · GSAP · JavaScript · Cloudflare Workers</div>
+    </div>
+    <div class="card site">
+      <div class="shot"><img src="previews/peregrine-courier.jpg" width="640" height="320" alt="Screenshot of the Peregrine Same Day Courier draft home page" loading="lazy"></div>
+      <div class="top"><h3><a href="https://peregrine-courier-preview.daniel-s-e-hill9.workers.dev/">Peregrine Same Day Courier</a></h3><span class="badge">Client draft</span></div>
+<div class="pdf-url"><a href="https://peregrine-courier-preview.daniel-s-e-hill9.workers.dev/">peregrine-courier-preview.daniel-s-e-hill9.workers.dev</a></div>
+      <p>Draft site for a Southampton same-day courier. A quote form takes two postcodes, the load and a van size and returns an estimate, then offers a call-back; enquiries post to a Cloudflare Worker endpoint. The page is a single 33 KB file with inline CSS, JavaScript and SVG, no framework and no images.</p>
+      <div class="foot">HTML · CSS · JavaScript · Cloudflare Workers</div>
     </div>
   </div>
 </div></section>
