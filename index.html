@@ -145,21 +145,22 @@ section:nth-of-type(even) .job::after{box-shadow:0 0 0 4px var(--lumber)}
 .card .foot{font-size:.74rem;color:var(--faint);font-family:var(--mono);border-top:1px dashed var(--line);padding-top:10px}
 .num{color:var(--maroon-deep);font-weight:600}
 section .sub{color:var(--faint);font-size:.95rem;font-style:italic;font-family:var(--serif);margin-top:-30px}
-/* website cards: a preview thumbnail in a browser frame; the stretched title link makes the whole card clickable */
+/* picture cards: websites (.site) and repos with a screenshot or chart (.pic); the stretched title link makes the whole card clickable */
 .grid.sites{grid-template-columns:repeat(3,1fr)}
 /* exactly four cards sit two by two rather than three and one */
 .grid.sites:has(>.site:nth-child(4):last-child){grid-template-columns:1fr 1fr}
 @media(max-width:900px){.grid.sites{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.grid.sites{grid-template-columns:1fr}}
-.site{padding:0 0 22px;overflow:hidden}
-.site::before{display:none}
-.site>:not(.shot){margin-left:22px;margin-right:22px}
-.site .shot{overflow:hidden;border-bottom:1px solid var(--line);background:var(--lumber);margin-bottom:6px}
+.site,.pic{padding:0 0 22px;overflow:hidden}
+.site::before,.pic::before{display:none}
+.site>:not(.shot),.pic>:not(.shot){margin-left:22px;margin-right:22px}
+.card .shot{overflow:hidden;border-bottom:1px solid var(--line);background:var(--lumber);margin-bottom:6px}
+/* websites get a browser bar; app windows and charts do not */
 .site .shot::before{content:"";display:block;height:22px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 16px 50%,var(--maroon) 3.5px,transparent 4px),radial-gradient(circle at 29px 50%,var(--pink) 3.5px,transparent 4px),radial-gradient(circle at 42px 50%,var(--pink-soft) 3.5px,transparent 4px)}
-.site .shot img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:top;transition:transform .35s}
-.site:hover .shot img{transform:scale(1.03)}
+.card .shot img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:top;transition:transform .35s}
+.card:hover .shot img{transform:scale(1.03)}
 .site h3{font-family:var(--serif);font-size:1.2rem;font-weight:400}
-@media(prefers-reduced-motion:reduce){.site .shot img{transition:none}.site:hover .shot img{transform:none}}
+@media(prefers-reduced-motion:reduce){.card .shot img{transition:none}.card:hover .shot img{transform:none}}
 /* research */
 .rsr{margin-bottom:28px;padding:30px 34px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
 .rsr .tag{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--blue-deep);font-weight:700}
@@ -383,6 +384,7 @@ footer .sub{font-size: 9pt !important; font-style: italic !important; color: #22
 (PDF and browser printing) ======================= */ @page{size: A4; margin: 13mm 14mm 15mm;}
 .rm-box, .rm-switch, footer{display: none !important;}
 .po{display: inline !important;}
+.web-only{display: none !important;}
 html{zoom: .97;}
 /* PRINT-END */
 }
@@ -471,7 +473,51 @@ html{zoom: .97;}
   <p class="minor refs">References available on request.</p>
 </div></section>
 <section id="open-source"><div class="wrap"><h2><span class="idx">02</span>Open-source portfolio</h2>
+  <p class="sub">Public repositories, each opening on GitHub. The pictures are real output: dashboards running on demo data, and charts drawn from committed benchmark results or a run of the code.</p>
   <div class="grid">
+    <!-- To add a repo with a picture: copy one .card.pic block and save a 2:1 image to previews/ (pdf-build/make_figures.py builds the current ones). Without a picture, copy a plain .card. Keep the total even so the last row is full. Class web-only leaves a card out of the PDF, which has to stay at four pages; name it in the "Also public" line below instead. -->
+    <div class="card pic web-only">
+      <div class="shot"><img src="previews/account-broker.jpg" width="960" height="480" alt="The Account Broker dashboard open on a demo vault: a list of stored logins and the policy form for one of them" loading="lazy"></div>
+      <div class="top"><h3><a href="https://github.com/d-Trading165/account-broker">account-broker</a></h3><span class="badge">63 tests · CI</span></div>
+<div class="pdf-url"><a href="https://github.com/d-Trading165/account-broker">github.com/d-Trading165/account-broker</a></div>
+      <p>Credential broker that sits between an AI agent and the sites it signs in to. The agent asks to log in; the broker fills the form in a real browser over the Chrome DevTools Protocol and reports only the outcome, so <span class="num">the model never receives a password, API token or TOTP seed</span>. AES-256-GCM vault keyed from the OS keychain, a registered-origin policy per credential, a native approval dialog before each use, and an append-only audit log. The README lists what it does not protect against.</p>
+      <div class="foot">Python · MCP server, 7 tools · Playwright over CDP · Tkinter dashboard</div>
+    </div>
+    <div class="card pic web-only">
+      <div class="shot"><img src="previews/claude-runner.jpg" width="960" height="480" alt="The ClaudeRunner dashboard with demo jobs: three channels, two locked to a project, and a job history with one failure" loading="lazy"></div>
+      <div class="top"><h3><a href="https://github.com/d-Trading165/claude-runner">claude-runner</a></h3><span class="badge">102 tests · CI</span></div>
+<div class="pdf-url"><a href="https://github.com/d-Trading165/claude-runner">github.com/d-Trading165/claude-runner</a></div>
+      <p>Job runner for work handed over by an AI coding agent: a job file dropped into a channel&rsquo;s input folder runs in PowerShell and leaves its script, stdout, stderr and a result file. Each channel locks to one project, so another project&rsquo;s jobs are refused and moved aside with the reason. User and admin permission profiles per channel set the allowed shells, execution policy and time limit, and auto-disconnect rules are checked only between jobs so a running job is never cut off.</p>
+      <div class="foot">Python · standard library only · Tkinter dashboard + CLI · ~1.8k LOC</div>
+    </div>
+    <div class="card pic web-only">
+      <div class="shot"><img src="previews/tinker-calendar.jpg" width="960" height="480" alt="The Tinker Calendar phone app in its built-in demo mode, showing the month view" loading="lazy"></div>
+      <div class="top"><h3><a href="https://github.com/d-Trading165/tinker-calendar">tinker-calendar</a></h3><span class="badge">10 tests · CI</span></div>
+<div class="pdf-url"><a href="https://github.com/d-Trading165/tinker-calendar">github.com/d-Trading165/tinker-calendar</a></div>
+      <p>Scheduling board that lives in a Tkinter desktop app and an offline-first phone PWA at once, both writing one JSON document with no server between them. Sync is per-entity last-write-wins with deletion tombstones, so offline edits on two devices merge without losing rows or bringing deleted ones back; the merge gives the same board in either order, and the tests assert it. Reminders are scheduled ahead by GitHub Actions, so they arrive with nothing running.</p>
+      <div class="foot">Python + JavaScript · dependency-free PWA · strict content-security policy</div>
+    </div>
+    <div class="card pic">
+      <div class="shot"><img src="previews/tiered-storage-engine.svg" width="1280" height="640" alt="Bar chart of compress and decompress speed for seven codecs, from the committed benchmark results" loading="lazy"></div>
+      <div class="top"><h3><a href="https://github.com/d-Trading165/tiered-storage-engine">tiered-storage-engine</a></h3><span class="badge">91 tests · CI</span></div>
+<div class="pdf-url"><a href="https://github.com/d-Trading165/tiered-storage-engine">github.com/d-Trading165/tiered-storage-engine</a></div>
+      <p>Hot/warm/cold object store with per-payload codec selection and a FastAPI control plane. Benchmarked with the causes written up, including a 288&times; store/retrieve asymmetry traced to triple compression in auto mode. The Rust core (~6.2k LOC) runs inside the Python engine as a PyO3 extension, checked byte for byte against the Python backend. Measured against Python with zlib: writes of 64 KiB and up are 1.7&ndash;11&times; faster (largely zstd rather than the language); reads are slower in 6 of 8 cases.</p>
+      <div class="foot">Python + Rust · benchmarks committed</div>
+    </div>
+    <div class="card pic">
+      <div class="shot"><img src="previews/regime-lab.svg" width="1280" height="640" alt="Simulated returns with the true turbulent regime shaded, and the fitted model&rsquo;s filtered probability of that regime below" loading="lazy"></div>
+      <div class="top"><h3><a href="https://github.com/d-Trading165/regime-lab">regime-lab</a></h3><span class="badge">97 tests · CI</span></div>
+<div class="pdf-url"><a href="https://github.com/d-Trading165/regime-lab">github.com/d-Trading165/regime-lab</a></div>
+      <p>From-scratch two-state Gaussian HMM, a strictly walk-forward regime gate with bit-exact no-lookahead tests, and a Politis–Romano stationary bootstrap for Sharpe confidence intervals. Ships the negative result it was built to find: every gated variant underperformed the ungated strategy (<span class="num">+0.33 vs +0.21/+0.20/+0.24</span>).</p>
+      <div class="foot">Python · NumPy-only · arrays in, arrays out</div>
+    </div>
+    <div class="card pic">
+      <div class="shot"><img src="previews/py-complexity-radar.svg" width="1280" height="640" alt="Bar chart of the eight most complex functions the analyser found in the uif-physics source" loading="lazy"></div>
+      <div class="top"><h3><a href="https://github.com/d-Trading165/py-complexity-radar">py-complexity-radar</a></h3><span class="badge">60 tests · CI</span></div>
+<div class="pdf-url"><a href="https://github.com/d-Trading165/py-complexity-radar">github.com/d-Trading165/py-complexity-radar</a></div>
+      <p>Dependency-free AST-based cyclomatic complexity analyser: per-function scoring, risk banding, JSON/Markdown reports, and trend tracking so complexity drift is visible across runs. Documents exactly where it deviates from strict McCabe, and ships an analysis of its own source as the worked example.</p>
+      <div class="foot">Python · zero runtime dependencies · CI ratchet flag for pipelines</div>
+    </div>
     <div class="card">
       <div class="top"><h3><a href="https://github.com/d-Trading165/execution-engine">execution-engine</a></h3><span class="badge">165 tests · CI</span></div>
 <div class="pdf-url"><a href="https://github.com/d-Trading165/execution-engine">github.com/d-Trading165/execution-engine</a></div>
@@ -485,16 +531,16 @@ html{zoom: .97;}
       <div class="foot">Python · library + CLI + proxy · offline test suite · 22-provider working config</div>
     </div>
     <div class="card">
-      <div class="top"><h3><a href="https://github.com/d-Trading165/tiered-storage-engine">tiered-storage-engine</a></h3><span class="badge">91 tests · CI</span></div>
-<div class="pdf-url"><a href="https://github.com/d-Trading165/tiered-storage-engine">github.com/d-Trading165/tiered-storage-engine</a></div>
-      <p>Hot/warm/cold object store with per-payload codec selection and a FastAPI control plane. Benchmarked with the causes written up, including a 288&times; store/retrieve asymmetry traced to triple compression in auto mode. The Rust core (~6.2k LOC) runs inside the Python engine as a PyO3 extension, checked byte for byte against the Python backend. Measured against Python with zlib: writes of 64 KiB and up are 1.7&ndash;11&times; faster (largely zstd rather than the language); reads are slower in 6 of 8 cases.</p>
-      <div class="foot">Python + Rust · benchmarks committed</div>
+      <div class="top"><h3><a href="https://github.com/d-Trading165/autonomous-math-lab">autonomous-math-lab</a></h3><span class="badge">132 tests · CI</span></div>
+<div class="pdf-url"><a href="https://github.com/d-Trading165/autonomous-math-lab">github.com/d-Trading165/autonomous-math-lab</a></div>
+      <p>An autonomous mathematics research engine. Seven pluggable modules (Collatz, Goldbach, prime distribution, graph theory, symbolic regression, cellular automata, dynamical systems) run under expected-value task scheduling with psutil-enforced compute budgets. An <span class="num">independent verification engine re-derives findings</span> rather than trusting the module that produced them. Ran unattended for 3 days / 107 research cycles.</p>
+      <div class="foot">Python · ~28k LOC · SQLite/PostgreSQL/MongoDB persistence behind one interface</div>
     </div>
     <div class="card">
-      <div class="top"><h3><a href="https://github.com/d-Trading165/py-complexity-radar">py-complexity-radar</a></h3><span class="badge">60 tests · CI</span></div>
-<div class="pdf-url"><a href="https://github.com/d-Trading165/py-complexity-radar">github.com/d-Trading165/py-complexity-radar</a></div>
-      <p>Dependency-free AST-based cyclomatic complexity analyser: per-function scoring, risk banding, JSON/Markdown reports, and trend tracking so complexity drift is visible across runs. Documents exactly where it deviates from strict McCabe, and ships an analysis of its own source as the worked example.</p>
-      <div class="foot">Python · zero runtime dependencies · CI ratchet flag for pipelines</div>
+      <div class="top"><h3><a href="https://github.com/d-Trading165/uif-physics">uif-physics</a></h3><span class="badge">81 tests · CI</span></div>
+<div class="pdf-url"><a href="https://github.com/d-Trading165/uif-physics">github.com/d-Trading165/uif-physics</a></div>
+      <p>A binary-lattice physics laboratory: measured emergent inverse-square attraction (exponent <span class="num">2.09</span>), mass proportionality <span class="num">r = 0.891</span>, FFT-accelerated long-range solves, a ring-decomposed retarded potential (causality at one cell per tick, static-grid equivalence to 1e-14), and a THEORY_CONFLICTS.md recording where the results contradict the theory.</p>
+      <div class="foot">Python · NumPy/SciPy · ~31k LOC · checkpoint/replay + plugin layer</div>
     </div>
     <div class="card">
       <div class="top"><h3><a href="https://github.com/d-Trading165/resilient-pipeline">resilient-pipeline</a></h3><span class="badge">58 tests · CI</span></div>
@@ -515,31 +561,13 @@ html{zoom: .97;}
       <div class="foot">Python + SciPy · validate-then-calculate contract throughout</div>
     </div>
     <div class="card">
-      <div class="top"><h3><a href="https://github.com/d-Trading165/autonomous-math-lab">autonomous-math-lab</a></h3><span class="badge">132 tests · CI</span></div>
-<div class="pdf-url"><a href="https://github.com/d-Trading165/autonomous-math-lab">github.com/d-Trading165/autonomous-math-lab</a></div>
-      <p>An autonomous mathematics research engine. Seven pluggable modules (Collatz, Goldbach, prime distribution, graph theory, symbolic regression, cellular automata, dynamical systems) run under expected-value task scheduling with psutil-enforced compute budgets. An <span class="num">independent verification engine re-derives findings</span> rather than trusting the module that produced them. Ran unattended for 3 days / 107 research cycles.</p>
-      <div class="foot">Python · ~28k LOC · SQLite/PostgreSQL/MongoDB persistence behind one interface</div>
-    </div>
-    <div class="card">
-      <div class="top"><h3><a href="https://github.com/d-Trading165/uif-physics">uif-physics</a></h3><span class="badge">81 tests · CI</span></div>
-<div class="pdf-url"><a href="https://github.com/d-Trading165/uif-physics">github.com/d-Trading165/uif-physics</a></div>
-      <p>A binary-lattice physics laboratory: measured emergent inverse-square attraction (exponent <span class="num">2.09</span>), mass proportionality <span class="num">r = 0.891</span>, FFT-accelerated long-range solves, a ring-decomposed retarded potential (causality at one cell per tick, static-grid equivalence to 1e-14), and a THEORY_CONFLICTS.md recording where the results contradict the theory.</p>
-      <div class="foot">Python · NumPy/SciPy · ~31k LOC · checkpoint/replay + plugin layer</div>
-    </div>
-    <div class="card">
-      <div class="top"><h3><a href="https://github.com/d-Trading165/regime-lab">regime-lab</a></h3><span class="badge">97 tests · CI</span></div>
-<div class="pdf-url"><a href="https://github.com/d-Trading165/regime-lab">github.com/d-Trading165/regime-lab</a></div>
-      <p>From-scratch two-state Gaussian HMM, a strictly walk-forward regime gate with bit-exact no-lookahead tests, and a Politis–Romano stationary bootstrap for Sharpe confidence intervals. Ships the negative result it was built to find: every gated variant underperformed the ungated strategy (<span class="num">+0.33 vs +0.21/+0.20/+0.24</span>).</p>
-      <div class="foot">Python · NumPy-only · arrays in, arrays out</div>
-    </div>
-    <div class="card wide">
       <div class="top"><h3><a href="https://github.com/d-Trading165/struct-log-alert">struct-log-alert</a></h3><span class="badge">45 tests · CI</span></div>
 <div class="pdf-url"><a href="https://github.com/d-Trading165/struct-log-alert">github.com/d-Trading165/struct-log-alert</a></div>
       <p>Stdlib-only structured logging with correlation-ID propagation, plus a severity-ranked alert manager with acknowledgment, rate limiting and injectable delivery senders (no network I/O by default). Publishing it fixed an inherited bug the suite caught: severity comparison by enum string meant "error" &lt; "info", silently dropping ERROR alerts.</p>
       <div class="foot">Python · zero runtime dependencies</div>
     </div>
   </div>
-  <p class="minor">The public record doubles as process evidence: uif-physics' retarded potential was implemented to a pre-existing failing test specification; regime-lab publishes the negative result it was built to find; both CI failures to date (a NumPy 2.0 incompatibility, a pytest collection fault) were diagnosed and fixed the same day; and repairs made during extraction, including an inherited severity-comparison bug, are documented in commit messages rather than hidden.</p>
+  <p class="minor"><span class="po">Also public: account-broker (63 tests), claude-runner and tinker-calendar (10 tests, CI). </span>The public record doubles as process evidence: uif-physics' retarded potential was implemented to a pre-existing failing test specification; regime-lab publishes the negative result it was built to find; both CI failures to date (a NumPy 2.0 incompatibility, a pytest collection fault) were diagnosed and fixed the same day; and repairs made during extraction, including an inherited severity-comparison bug, are documented in commit messages rather than hidden.</p>
 </div></section>
 <section id="web"><div class="wrap"><h2><span class="idx">03</span>Web design &amp; development</h2>
   <p class="sub">Websites I have designed, built or run in production. Each preview opens the site.</p>
