@@ -157,6 +157,7 @@ section .sub{color:var(--faint);font-size:.95rem;font-style:italic;font-family:v
 .card .shot{overflow:hidden;border-bottom:1px solid var(--line);background:var(--lumber);margin-bottom:6px}
 /* websites get a browser bar; app windows and charts do not */
 .site .shot::before{content:"";display:block;height:22px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 16px 50%,var(--maroon) 3.5px,transparent 4px),radial-gradient(circle at 29px 50%,var(--pink) 3.5px,transparent 4px),radial-gradient(circle at 42px 50%,var(--pink-soft) 3.5px,transparent 4px)}
+.card .shot picture{display:block}
 .card .shot img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:top;transition:transform .35s}
 .card:hover .shot img{transform:scale(1.03)}
 .site h3{font-family:var(--serif);font-size:1.2rem;font-weight:400}
@@ -518,17 +519,39 @@ html{zoom: .97;}
       <p>Dependency-free AST-based cyclomatic complexity analyser: per-function scoring, risk banding, JSON/Markdown reports, and trend tracking so complexity drift is visible across runs. Documents exactly where it deviates from strict McCabe, and ships an analysis of its own source as the worked example.</p>
       <div class="foot">Python · zero runtime dependencies · CI ratchet flag for pipelines</div>
     </div>
+    <div class="card pic">
+      <div class="shot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="previews/uif-physics.jpg"><img src="previews/uif-physics.webp" width="960" height="480" alt="Looping clip: a dense seed of bits spreads through a 64-cell lattice, never faster than one cell per tick, beside a chart of its radius against that limit" loading="lazy"></picture></div>
+      <div class="top"><h3><a href="https://github.com/d-Trading165/uif-physics">uif-physics</a></h3><span class="badge">81 tests · CI</span></div>
+<div class="pdf-url"><a href="https://github.com/d-Trading165/uif-physics">github.com/d-Trading165/uif-physics</a></div>
+      <p>A binary-lattice simulation testbed: one local update rule on a 3D periodic grid, with long-range interactions solved by FFT and a <b>retarded potential</b> split into integer-radius rings, so influence travels one cell per tick (a static grid reproduces the instantaneous solution to within 1e-10 in the tests). Deterministic and bit-conserving, with a THEORY_CONFLICTS.md recording where the measurements contradict the theory that motivated it.</p>
+      <div class="foot">Python · NumPy/SciPy · ~7k LOC · checkpoint/replay + plugin layer</div>
+    </div>
+    <div class="card pic">
+      <div class="shot"><img src="previews/gateway-rotator.svg" width="1280" height="640" alt="Timeline of thirty requests across three gateways with scripted outages: every request is answered, with three failovers" loading="lazy"></div>
+      <div class="top"><h3><a href="https://github.com/d-Trading165/gateway-rotator">gateway-rotator</a></h3><span class="badge">66 tests · CI</span></div>
+<div class="pdf-url"><a href="https://github.com/d-Trading165/gateway-rotator">github.com/d-Trading165/gateway-rotator</a></div>
+      <p>LLM provider failover: same model, same history, next provider when one fails. Per-gateway circuit breakers with exponential cooldown, an error taxonomy separating gateway-level from model-level failures, SSE stream-restart semantics, and an OpenAI-compatible proxy. Adding a provider is one YAML entry.</p>
+      <div class="foot">Python · library + CLI + proxy · offline test suite · 22-provider working config</div>
+    </div>
+    <div class="card pic">
+      <div class="shot"><img src="previews/ohlc-volatility.svg" width="1280" height="640" alt="Chart of five volatility estimators over 400 simulated windows with a known volatility of 20 percent: the range-based estimators are six to eight times tighter than close-to-close" loading="lazy"></div>
+      <div class="top"><h3><a href="https://github.com/d-Trading165/ohlc-volatility">ohlc-volatility</a></h3><span class="badge">48 tests · CI</span></div>
+<div class="pdf-url"><a href="https://github.com/d-Trading165/ohlc-volatility">github.com/d-Trading165/ohlc-volatility</a></div>
+      <p>Runs the range-based volatility estimators (Parkinson, Garman-Klass, Rogers-Satchell, Yang-Zhang) side by side so the numbers can disagree visibly. Adds adaptive Bollinger, ATR and Keltner analysis, and diagnostics for when GARCH-family models are, and are not, appropriate. A 215-method suite.</p>
+      <div class="foot">Python · NumPy core, SciPy imported lazily · property-based tests</div>
+    </div>
+    <div class="card pic">
+      <div class="shot"><img src="previews/quant-stat-lab.svg" width="1280" height="640" alt="L-moment ratio diagram: 150 simulated samples from five distributions, each cluster sitting on its textbook L-skewness and L-kurtosis" loading="lazy"></div>
+      <div class="top"><h3><a href="https://github.com/d-Trading165/quant-stat-lab">quant-stat-lab</a></h3><span class="badge">22 tests · CI</span></div>
+<div class="pdf-url"><a href="https://github.com/d-Trading165/quant-stat-lab">github.com/d-Trading165/quant-stat-lab</a></div>
+      <p>Advanced statistics for noisy series: L-moments, robust statistics, bootstrap analysis, extreme-value analysis, nonparametric tests, and a Bayesian block: conjugate posteriors, change-point detection, Bayes-factor model comparison, and posterior predictive checks.</p>
+      <div class="foot">Python + SciPy · validate-then-calculate contract throughout</div>
+    </div>
     <div class="card">
       <div class="top"><h3><a href="https://github.com/d-Trading165/execution-engine">execution-engine</a></h3><span class="badge">165 tests · CI</span></div>
 <div class="pdf-url"><a href="https://github.com/d-Trading165/execution-engine">github.com/d-Trading165/execution-engine</a></div>
       <p>Broker-agnostic trade execution layer: signal validation chain, pre-trade risk gateway with registerable checks, order/fill/position lifecycle, a seeded simulated broker, and a three-state outcome-level circuit breaker with drawdown-scaled position sizing. Contains no strategy by construction: signals arrive as injected objects, so the engine can be tested without one.</p>
       <div class="foot">Python · 4.4k LOC · pure stdlib</div>
-    </div>
-    <div class="card">
-      <div class="top"><h3><a href="https://github.com/d-Trading165/gateway-rotator">gateway-rotator</a></h3><span class="badge">66 tests · CI</span></div>
-<div class="pdf-url"><a href="https://github.com/d-Trading165/gateway-rotator">github.com/d-Trading165/gateway-rotator</a></div>
-      <p>LLM provider failover: same model, same history, next provider when one fails. Per-gateway circuit breakers with exponential cooldown, an error taxonomy separating gateway-level from model-level failures, SSE stream-restart semantics, and an OpenAI-compatible proxy. Adding a provider is one YAML entry.</p>
-      <div class="foot">Python · library + CLI + proxy · offline test suite · 22-provider working config</div>
     </div>
     <div class="card">
       <div class="top"><h3><a href="https://github.com/d-Trading165/autonomous-math-lab">autonomous-math-lab</a></h3><span class="badge">132 tests · CI</span></div>
@@ -537,28 +560,10 @@ html{zoom: .97;}
       <div class="foot">Python · ~28k LOC · SQLite/PostgreSQL/MongoDB persistence behind one interface</div>
     </div>
     <div class="card">
-      <div class="top"><h3><a href="https://github.com/d-Trading165/uif-physics">uif-physics</a></h3><span class="badge">81 tests · CI</span></div>
-<div class="pdf-url"><a href="https://github.com/d-Trading165/uif-physics">github.com/d-Trading165/uif-physics</a></div>
-      <p>A binary-lattice physics laboratory: measured emergent inverse-square attraction (exponent <span class="num">2.09</span>), mass proportionality <span class="num">r = 0.891</span>, FFT-accelerated long-range solves, a ring-decomposed retarded potential (causality at one cell per tick, static-grid equivalence to 1e-14), and a THEORY_CONFLICTS.md recording where the results contradict the theory.</p>
-      <div class="foot">Python · NumPy/SciPy · ~31k LOC · checkpoint/replay + plugin layer</div>
-    </div>
-    <div class="card">
       <div class="top"><h3><a href="https://github.com/d-Trading165/resilient-pipeline">resilient-pipeline</a></h3><span class="badge">58 tests · CI</span></div>
 <div class="pdf-url"><a href="https://github.com/d-Trading165/resilient-pipeline">github.com/d-Trading165/resilient-pipeline</a></div>
       <p>Data standardization plus a four-tier degradation ladder: retry, then a fallback calculation, then a simplified operation, then an emergency default. Fallbacks are domain code registered per operation type. Includes quality scoring and an IQR outlier budget that rejects bad data rather than silently repairing it.</p>
       <div class="foot">Python · extracted from the private trading-research system</div>
-    </div>
-    <div class="card">
-      <div class="top"><h3><a href="https://github.com/d-Trading165/ohlc-volatility">ohlc-volatility</a></h3><span class="badge">23 tests · CI</span></div>
-<div class="pdf-url"><a href="https://github.com/d-Trading165/ohlc-volatility">github.com/d-Trading165/ohlc-volatility</a></div>
-      <p>Runs the range-based volatility estimators (Parkinson, Garman-Klass, Rogers-Satchell, Yang-Zhang) side by side so the numbers can disagree visibly. Adds adaptive Bollinger, ATR and Keltner analysis, and diagnostics for when GARCH-family models are, and are not, appropriate. A 215-method suite.</p>
-      <div class="foot">Python · NumPy core, SciPy imported lazily · property-based tests</div>
-    </div>
-    <div class="card">
-      <div class="top"><h3><a href="https://github.com/d-Trading165/quant-stat-lab">quant-stat-lab</a></h3><span class="badge">12 tests · CI</span></div>
-<div class="pdf-url"><a href="https://github.com/d-Trading165/quant-stat-lab">github.com/d-Trading165/quant-stat-lab</a></div>
-      <p>Advanced statistics for noisy series: L-moments, robust statistics, bootstrap analysis, extreme-value analysis, nonparametric tests, and a Bayesian block: conjugate posteriors, change-point detection, Bayes-factor model comparison, and posterior predictive checks.</p>
-      <div class="foot">Python + SciPy · validate-then-calculate contract throughout</div>
     </div>
     <div class="card">
       <div class="top"><h3><a href="https://github.com/d-Trading165/struct-log-alert">struct-log-alert</a></h3><span class="badge">45 tests · CI</span></div>
