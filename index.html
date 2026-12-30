@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel S. E. Hill · Analyst &amp; Developer · Finance, Data &amp; Economics</title>
-<meta name="description" content="Junior quant developer / analyst. Python, Rust, TypeScript. Eleven public MIT-licensed repositories with CI-verified test suites. UKIPO patent application filed. Southampton, UK.">
+<meta name="description" content="Junior quant developer / analyst. Python, Rust, TypeScript. Fifteen public MIT-licensed repositories with CI-verified test suites. UKIPO patent application filed. Southampton, UK.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -161,6 +161,14 @@ section .sub{color:var(--faint);font-size:.95rem;font-style:italic;font-family:v
 .card .shot img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:top;transition:transform .35s}
 .card:hover .shot img{transform:scale(1.03)}
 .site h3{font-family:var(--serif);font-size:1.2rem;font-weight:400}
+/* one repo card across both columns, picture beside the text; it also keeps the two-column grid even */
+.pic.wide{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto 1fr;padding:0}
+.pic.wide .shot{grid-column:1;grid-row:1/-1;margin:0;border-bottom:0;border-right:1px solid var(--line);background:var(--panel);display:flex;align-items:center}
+.pic.wide>:not(.shot){grid-column:2}
+.pic.wide .top{margin-top:26px}
+.pic.wide p{margin-top:10px}
+.pic.wide .foot{align-self:end;margin-top:14px;margin-bottom:22px}
+@media(max-width:720px){.pic.wide{display:block;padding-bottom:22px}.pic.wide .shot{display:block;border-right:0;border-bottom:1px solid var(--line);margin-bottom:6px}.pic.wide .top{margin-top:0}.pic.wide .foot{margin-bottom:0}}
 @media(prefers-reduced-motion:reduce){.card .shot img{transition:none}.card:hover .shot img{transform:none}}
 /* research */
 .rsr{margin-bottom:28px;padding:30px 34px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
@@ -476,7 +484,14 @@ html{zoom: .97;}
 <section id="open-source"><div class="wrap"><h2><span class="idx">02</span>Open-source portfolio</h2>
   <p class="sub">Public repositories, each opening on GitHub. The pictures are real output: dashboards running on demo data, and charts drawn from committed benchmark results or a run of the code.</p>
   <div class="grid">
-    <!-- To add a repo with a picture: copy one .card.pic block and save a 2:1 image to previews/ (pdf-build/make_figures.py builds the current ones). Without a picture, copy a plain .card. Keep the total even so the last row is full. Class web-only leaves a card out of the PDF, which has to stay at four pages; name it in the "Also public" line below instead. -->
+    <!-- To add a repo with a picture: copy one .card.pic block and save a 2:1 image to previews/ (pdf-build/make_figures.py builds the current ones). Without a picture, copy a plain .card. Keep the number of ordinary cards even so the last row is full; the one .wide card spans both columns and is not counted. Class web-only leaves a card out of the PDF, which has to stay at four pages; name it in the "Also public" line below instead. -->
+    <div class="card pic wide">
+      <div class="shot"><img src="previews/journal-entry-testing.svg" width="1280" height="640" alt="Bar chart of the first two digits of 3,073 purchase invoice values against Benford&rsquo;s law: invoices beginning 49 number 68 where 27 are expected" loading="lazy"></div>
+      <div class="top"><h3><a href="https://github.com/d-Trading165/journal-entry-testing">journal-entry-testing</a></h3><span class="badge">69 tests · CI</span></div>
+<div class="pdf-url"><a href="https://github.com/d-Trading165/journal-entry-testing">github.com/d-Trading165/journal-entry-testing</a></div>
+      <p>Five audit journal-entry tests (duplicates, round sums, weekend postings, sequence gaps, Benford&rsquo;s law) run over a synthetic general ledger of 11,486 journals, once the listing agrees to the trial balance, with the findings written up as an audit working paper. The tests never read the answer key: scored afterwards they find <span class="num">94 of 98 planted entries</span>, and the README reports the four misses and the ordinary entries flagged alongside them (rent is a round sum every month).</p>
+      <div class="foot">Python · standard library only · money in integer pence · every output reproducible byte for byte</div>
+    </div>
     <div class="card pic web-only">
       <div class="shot"><img src="previews/account-broker.jpg" width="960" height="480" alt="The Account Broker dashboard open on a demo vault: a list of stored logins and the policy form for one of them" loading="lazy"></div>
       <div class="top"><h3><a href="https://github.com/d-Trading165/account-broker">account-broker</a></h3><span class="badge">63 tests · CI</span></div>
@@ -519,7 +534,7 @@ html{zoom: .97;}
       <p>Dependency-free AST-based cyclomatic complexity analyser: per-function scoring, risk banding, JSON/Markdown reports, and trend tracking so complexity drift is visible across runs. Documents exactly where it deviates from strict McCabe, and ships an analysis of its own source as the worked example.</p>
       <div class="foot">Python · zero runtime dependencies · CI ratchet flag for pipelines</div>
     </div>
-    <div class="card pic">
+    <div class="card pic web-only">
       <div class="shot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="previews/uif-physics.jpg"><img src="previews/uif-physics.webp" width="960" height="480" alt="Looping clip: a dense seed of bits spreads through a 64-cell lattice, never faster than one cell per tick, beside a chart of its radius against that limit" loading="lazy"></picture></div>
       <div class="top"><h3><a href="https://github.com/d-Trading165/uif-physics">uif-physics</a></h3><span class="badge">81 tests · CI</span></div>
 <div class="pdf-url"><a href="https://github.com/d-Trading165/uif-physics">github.com/d-Trading165/uif-physics</a></div>
@@ -572,7 +587,7 @@ html{zoom: .97;}
       <div class="foot">Python · zero runtime dependencies</div>
     </div>
   </div>
-  <p class="minor"><span class="po">Also public: account-broker (63 tests), claude-runner and tinker-calendar (10 tests, CI). </span>The public record doubles as process evidence: uif-physics' retarded potential was implemented to a pre-existing failing test specification; regime-lab publishes the negative result it was built to find; both CI failures to date (a NumPy 2.0 incompatibility, a pytest collection fault) were diagnosed and fixed the same day; and repairs made during extraction, including an inherited severity-comparison bug, are documented in commit messages rather than hidden.</p>
+  <p class="minor"><span class="po">Also public: account-broker, claude-runner, tinker-calendar and uif-physics (all CI-tested). </span>The public record doubles as process evidence: uif-physics' retarded potential was implemented to a pre-existing failing test specification; regime-lab publishes the negative result it was built to find; both CI failures to date (a NumPy 2.0 incompatibility, a pytest collection fault) were diagnosed and fixed the same day; and repairs made during extraction, including an inherited severity-comparison bug, are documented in commit messages rather than hidden.</p>
 </div></section>
 <section id="web"><div class="wrap"><h2><span class="idx">03</span>Web design &amp; development</h2>
   <p class="sub">Websites I have designed, built or run in production. Each preview opens the site.</p>
@@ -642,7 +657,7 @@ html{zoom: .97;}
   <dl class="skills">
     <dt>languages</dt><dd><span class="chip">Python</span><span class="chip">Rust</span><span class="chip">TypeScript/JavaScript</span><span class="chip">SQL</span></dd>
     <dt>quantitative</dt><dd><span class="chip">Econometrics</span><span class="chip">market microstructure</span><span class="chip">volatility &amp; momentum modelling</span><span class="chip">VaR/CVaR</span><span class="chip">Sharpe/Sortino/Calmar</span><span class="chip">walk-forward and Monte Carlo validation</span><span class="chip">bootstrap confidence intervals</span><span class="chip">HMM regime modelling</span></dd>
-    <dt>data &amp; ml</dt><dd><span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">scikit-learn</span><span class="chip">time-series analysis</span><span class="chip">Bayesian inference</span><span class="chip">anomaly detection</span><span class="chip">feature engineering on noisy and non-stationary data</span></dd>
+    <dt>data &amp; ml</dt><dd><span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">scikit-learn</span><span class="chip">time-series analysis</span><span class="chip">Bayesian inference</span><span class="chip">anomaly detection</span><span class="chip">journal-entry testing (audit analytics)</span><span class="chip">feature engineering on noisy and non-stationary data</span></dd>
     <dt>backend</dt><dd><span class="chip">FastAPI</span><span class="chip">Postgres (row-level security)</span><span class="chip">Supabase</span><span class="chip">Deno edge functions</span><span class="chip">REST design</span><span class="chip">Docker</span><span class="chip">GitHub Actions CI</span><span class="chip">pytest</span></dd>
     <dt>frontend</dt><dd><span class="chip">React</span><span class="chip">Astro</span><span class="chip">PWAs/service workers</span><span class="chip">Playwright and axe-core testing</span></dd>
   </dl>
